@@ -43,7 +43,14 @@ async function scrapeWatchLater(page) {
     while (stableTicks < 3 && ++scrolls <= 200) {
         prev = count;
         await page.keyboard.press('End');
-        await page.waitForTimeout(1500);
+        // Wait for new rows instead of a fixed delay; a timeout counts as a stale round.
+        await page
+            .waitForFunction(
+                (n) => document.querySelectorAll('ytd-playlist-video-renderer').length > n,
+                prev,
+                { timeout: 4000 }
+            )
+            .catch(() => {});
         count = await page.locator('ytd-playlist-video-renderer').count();
         log(`  loaded ${count} videos${count === prev ? ' (stable)' : ''}`);
         if (count === prev) stableTicks++;
