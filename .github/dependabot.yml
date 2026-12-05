@@ -4,7 +4,17 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      github-actions-minor-patch:
+        update-types: ["minor", "patch"]
+      github-actions-major:
+        update-types: ["major"]
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
+    groups:
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+      npm-major:
+        update-types: ["major"]
